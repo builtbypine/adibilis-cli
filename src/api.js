@@ -51,7 +51,6 @@ async function fetchWithRetry(url, options = {}) {
     try {
       response = await fetch(url, { ...options, signal: controller.signal });
     } catch (err) {
-      clearTimeout(timeout);
       if (attempt === MAX_RETRIES) throw err;
       await new Promise((r) => setTimeout(r, Math.pow(2, attempt) * 1000));
       continue;
@@ -180,30 +179,4 @@ export async function fetchFixes(scanId, { apiKey } = {}) {
 
   if (!res.ok) return null;
   return res.json();
-}
-
-export async function fetchReport(scanId, { apiKey } = {}) {
-  const baseUrl = getBaseUrl();
-  const key = getApiKey(apiKey);
-
-  const headers = {};
-  let endpoint;
-
-  if (key) {
-    headers['Authorization'] = `Bearer ${key}`;
-    endpoint = `${baseUrl}/scans/${scanId}/report`;
-  } else {
-    endpoint = `${baseUrl}/scan/${scanId}/report/pdf`;
-  }
-
-  const res = await fetchWithRetry(endpoint, { headers });
-
-  if (!res.ok) {
-    throw new Error('Report not available');
-  }
-
-  return {
-    contentType: res.headers.get('content-type'),
-    body: await res.text(),
-  };
 }

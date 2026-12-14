@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 import { createProgram } from '../src/cli.js';
-import { parseSimpleYaml, mergeOptions, loadConfig } from '../src/config.js';
+import { parseSimpleYaml, mergeOptions } from '../src/config.js';
 import { getApiKey, getBaseUrl } from '../src/api.js';
 import { formatScanJson } from '../src/formatters/json.js';
 import { generateHtmlReport } from '../src/formatters/report.js';
