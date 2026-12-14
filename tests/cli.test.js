@@ -5,9 +5,6 @@ import { getApiKey, getBaseUrl } from '../src/api.js';
 import { formatScanJson } from '../src/formatters/json.js';
 import { generateHtmlReport } from '../src/formatters/report.js';
 
-// ---------------------------------------------------------------------------
-// Config parsing
-// ---------------------------------------------------------------------------
 describe('parseSimpleYaml', () => {
   it('parses flat key-value pairs', () => {
     const text = 'url: https://example.com\nthreshold: serious\npages: 3';
@@ -32,9 +29,6 @@ describe('parseSimpleYaml', () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Option merging
-// ---------------------------------------------------------------------------
 describe('mergeOptions', () => {
   it('CLI flags override file config', () => {
     const cliOptions = { threshold: 'critical', url: 'https://cli.com' };
@@ -63,9 +57,6 @@ describe('mergeOptions', () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// API key resolution
-// ---------------------------------------------------------------------------
 describe('getApiKey', () => {
   const originalEnv = process.env.ADIBILIS_API_KEY;
 
@@ -95,9 +86,6 @@ describe('getApiKey', () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Base URL
-// ---------------------------------------------------------------------------
 describe('getBaseUrl', () => {
   const originalEnv = process.env.ADIBILIS_API_URL;
 
@@ -120,9 +108,6 @@ describe('getBaseUrl', () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// JSON formatter
-// ---------------------------------------------------------------------------
 describe('formatScanJson', () => {
   const mockScan = {
     url: 'https://example.com',
@@ -190,9 +175,6 @@ describe('formatScanJson', () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// HTML report generator
-// ---------------------------------------------------------------------------
 describe('generateHtmlReport', () => {
   it('generates valid HTML with scan data', () => {
     const scan = {
@@ -231,9 +213,6 @@ describe('generateHtmlReport', () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// CLI program structure
-// ---------------------------------------------------------------------------
 describe('createProgram', () => {
   it('creates a program with scan, login, and init commands', () => {
     const program = createProgram();
@@ -258,9 +237,6 @@ describe('createProgram', () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Threshold exit code logic
-// ---------------------------------------------------------------------------
 describe('threshold logic', () => {
   // Replicate the checkThreshold logic for unit testing
   function checkThreshold(result, threshold) {

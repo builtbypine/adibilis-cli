@@ -17,7 +17,6 @@ export async function loginCommand() {
     process.exit(1);
   }
 
-  // Validate the key against the API
   try {
     const res = await fetch(`${getBaseUrl()}/scans/usage`, {
       headers: { Authorization: `Bearer ${apiKey}` },
