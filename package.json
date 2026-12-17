@@ -38,6 +38,7 @@
   "keywords": ["accessibility", "wcag", "a11y", "scanner", "ada", "cli"],
   "license": "MIT",
   "overrides": {
-    "tinypool": "^2.1.2"
+    "tinypool": "^2.1.2",
+    "vite": "^6.4.6"
   }
 }
