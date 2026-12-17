@@ -1,7 +1,6 @@
 export function formatScanJson(scan, { fixes = null, ignoreRules = [] } = {}) {
   const violations = (scan.violations || []).filter((v) => !ignoreRules.includes(v.id));
 
-  // Recalculate severity counts from filtered violations
   const counts = { critical: 0, serious: 0, moderate: 0, minor: 0 };
   for (const v of violations) {
     const impact = v.impact || 'minor';

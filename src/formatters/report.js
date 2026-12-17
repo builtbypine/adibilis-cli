@@ -94,7 +94,6 @@ export async function openReport(scan) {
   const tmpFile = path.join(os.tmpdir(), `adibilis-report-${Date.now()}.html`);
   fs.writeFileSync(tmpFile, html, 'utf-8');
 
-  // In headless/CI environments, just return the file path
   if (process.env.CI || !process.stdout.isTTY) {
     return tmpFile;
   }
